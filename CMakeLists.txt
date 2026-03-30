@@ -27,6 +27,8 @@ if(${QT_VERSION_MAJOR} GREATER_EQUAL 6)
         MANUAL_FINALIZATION
         ${PROJECT_SOURCES}
         socio.h socio.cpp
+        aspirante.h aspirante.cpp
+        persona.h persona.cpp
     )
 # Define target properties for Android with Qt 6 as:
 #    set_property(TARGET Gestor-de-Socios-RTC-LR APPEND PROPERTY QT_ANDROID_PACKAGE_SOURCE_DIR
