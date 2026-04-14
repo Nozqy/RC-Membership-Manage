@@ -13,95 +13,157 @@
   <property name="windowTitle">
    <string>MainWindow</string>
   </property>
+  <property name="styleSheet">
+   <string notr="true">/* --- Fondo de la ventana principal --- */
+QMainWindow {
+    background-color: #F4F6F9;
+}
+
+/* --- Cajas de Texto (Buscador) --- */
+QLineEdit {
+    background-color: #FFFFFF;
+    border: 1px solid #BDBDBD;
+    border-radius: 5px;
+    padding: 6px 10px;
+    font-size: 14px;
+    color: #333333;
+}
+
+QLineEdit:focus {
+    border: 2px solid #8A2BE2; /* Borde morado al escribir */
+}
+
+/* --- Botones de Acción --- */
+QPushButton {
+    background-color: #8A2BE2; /* TU COLOR MORADO BASE */
+    color: #FFFFFF;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 15px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+QPushButton:hover {
+    background-color: #7525C2; /* Morado ligeramente más oscuro al pasar el mouse */
+}
+
+QPushButton:pressed {
+    background-color: #5D10A6; /* Morado profundo al hacer clic */
+}
+
+/* --- Pestañas (QTabWidget) --- */
+QTabWidget::pane {
+    border: 1px solid #E0E0E0;
+    background-color: #FFFFFF;
+    border-radius: 4px;
+}
+
+QTabBar::tab {
+    background-color: #EAEAEA;
+    color: #555555;
+    padding: 10px 25px;
+    margin-right: 2px;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    font-size: 13px;
+}
+
+QTabBar::tab:selected {
+    background-color: #8A2BE2; /* Pestaña activa en tu morado */
+    color: #FFFFFF;
+    font-weight: bold;
+}
+
+QTabBar::tab:hover:!selected {
+    background-color: #D6D6D6;
+}</string>
+  </property>
   <widget class="QWidget" name="centralwidget">
-   <widget class="QTabWidget" name="tabWidget">
-    <property name="geometry">
-     <rect>
-      <x>0</x>
-      <y>0</y>
-      <width>831</width>
-      <height>591</height>
-     </rect>
-    </property>
-    <property name="currentIndex">
-     <number>0</number>
-    </property>
-    <widget class="QWidget" name="Socios">
-     <attribute name="title">
-      <string>Socios</string>
-     </attribute>
-     <layout class="QVBoxLayout" name="verticalLayout">
-      <item>
-       <layout class="QHBoxLayout" name="horizontalLayout_2">
+   <layout class="QVBoxLayout" name="verticalLayout_2">
+    <item>
+     <widget class="QTabWidget" name="tabWidget">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="Socios">
+       <attribute name="title">
+        <string>Socios</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="verticalLayout">
         <item>
-         <widget class="Buscar" name="Buscar">
-          <property name="minimumSize">
-           <size>
-            <width>100</width>
-            <height>29</height>
-           </size>
-          </property>
-          <property name="text">
-           <string>Buscar</string>
-          </property>
-         </widget>
+         <layout class="QHBoxLayout" name="horizontalLayout_2">
+          <item>
+           <widget class="QPushButton" name="Buscar">
+            <property name="minimumSize">
+             <size>
+              <width>100</width>
+              <height>29</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Buscar</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QLineEdit" name="buscarnombre">
+            <property name="minimumSize">
+             <size>
+              <width>0</width>
+              <height>25</height>
+             </size>
+            </property>
+            <property name="text">
+             <string>Buscar por nombre o DNI...</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
         </item>
         <item>
-         <widget class="QLineEdit" name="buscarnombre">
-          <property name="minimumSize">
-           <size>
-            <width>0</width>
-            <height>25</height>
-           </size>
-          </property>
-          <property name="text">
-           <string>Buscar por nombre o DNI...</string>
-          </property>
-         </widget>
+         <layout class="QHBoxLayout" name="horizontalLayout">
+          <item>
+           <widget class="QPushButton" name="pushButton_3">
+            <property name="text">
+             <string>Agregar nuevo</string>
+            </property>
+           </widget>
+          </item>
+          <item alignment="Qt::AlignmentFlag::AlignVCenter">
+           <widget class="QPushButton" name="pushButton_2">
+            <property name="text">
+             <string>Editar seleccionado</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="pushButton">
+            <property name="text">
+             <string>Dar de baja</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QTableWidget" name="TablaDatos"/>
         </item>
        </layout>
-      </item>
-      <item>
-       <layout class="QHBoxLayout" name="horizontalLayout">
-        <item>
-         <widget class="QPushButton" name="pushButton_3">
-          <property name="text">
-           <string>Agregar nuevo</string>
-          </property>
-         </widget>
-        </item>
-        <item alignment="Qt::AlignmentFlag::AlignVCenter">
-         <widget class="QPushButton" name="pushButton_2">
-          <property name="text">
-           <string>Editar seleccionado</string>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QPushButton" name="pushButton">
-          <property name="text">
-           <string>Dar de baja</string>
-          </property>
-         </widget>
-        </item>
-       </layout>
-      </item>
-      <item>
-       <widget class="QTableWidget" name="TablaDatos"/>
-      </item>
-     </layout>
-    </widget>
-    <widget class="QWidget" name="Aspirantes">
-     <attribute name="title">
-      <string>Aspirantes</string>
-     </attribute>
-    </widget>
-    <widget class="QWidget" name="CC">
-     <attribute name="title">
-      <string>Control Cuotas</string>
-     </attribute>
-    </widget>
-   </widget>
+      </widget>
+      <widget class="QWidget" name="Aspirantes">
+       <attribute name="title">
+        <string>Aspirantes</string>
+       </attribute>
+      </widget>
+      <widget class="QWidget" name="CC">
+       <attribute name="title">
+        <string>Control Cuotas</string>
+       </attribute>
+      </widget>
+     </widget>
+    </item>
+   </layout>
   </widget>
   <widget class="QStatusBar" name="statusbar"/>
   <widget class="QMenuBar" name="menubar">
@@ -121,13 +183,6 @@
    <addaction name="TitleTesoreriaRC"/>
   </widget>
  </widget>
- <customwidgets>
-  <customwidget>
-   <class>Buscar</class>
-   <extends>QPushButton</extends>
-   <header>buscar.h</header>
-  </customwidget>
- </customwidgets>
  <resources/>
  <connections/>
 </ui>
